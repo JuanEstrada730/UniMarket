@@ -1,0 +1,26 @@
+.pf-form { width: 100%; }
+.pf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pf-full { grid-column: 1 / -1; }
+
+.pf-field { display: flex; flex-direction: column; gap: 4px; }
+.pf-field label { font-size: 12px; color: #6b7280; }
+.pf-field input,
+.pf-field select,
+.pf-field textarea {
+  border: 1px solid #d1d5db; border-radius: 8px;
+  padding: 8px 12px; font-size: 14px; color: #111;
+  background: #f9fafb; font-family: inherit; width: 100%;
+  outline: none;
+}
+.pf-field input:focus,
+.pf-field select:focus,
+.pf-field textarea:focus { border-color: #111; background: #fff; }
+.pf-field textarea { resize: vertical; }
+
+.pf-actions { display: flex; gap: 8px; margin-top: 1.25rem; }
+.btn-cancel {
+  background: transparent; border: 1px solid #d1d5db;
+  border-radius: 8px; padding: 9px 18px;
+  font-size: 14px; cursor: pointer; color: #6b7280;
+}
+.btn-cancel:hover { background: #f9fafb; }
