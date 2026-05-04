@@ -14,7 +14,7 @@ export default function VendedorDashboard() {
   const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }
 
   async function cargarProductos() {
-    const res  = await fetch('http://localhost:5000/api/products/mios', { headers })
+    const res  = await fetch(`${import.meta.env.VITE_API_URL}/api/products/mios`, { headers })
     const data = await res.json()
     setProductos(Array.isArray(data) ? data : [])
   }
@@ -23,7 +23,7 @@ export default function VendedorDashboard() {
 
   async function handleCrear(form) {
     setCargando(true)
-    const res  = await fetch('http://localhost:5000/api/products', {
+    const res  = await fetch(`${import.meta.env.VITE_API_URL}/api/products`, {
       method: 'POST', headers, body: JSON.stringify(form)
     })
     const data = await res.json()
@@ -35,7 +35,7 @@ export default function VendedorDashboard() {
 
   async function handleEditar(form) {
     setCargando(true)
-    const res  = await fetch(`http://localhost:5000/api/products/${productoActivo._id}`, {
+    const res  = await fetch(`${import.meta.env.VITE_API_URL}/api/products/${productoActivo._id}`, {
       method: 'PUT', headers, body: JSON.stringify(form)
     })
     const data = await res.json()
@@ -48,7 +48,7 @@ export default function VendedorDashboard() {
 
   async function handleEliminar(id) {
     if (!confirm('¿Eliminar este producto?')) return
-    const res  = await fetch(`http://localhost:5000/api/products/${id}`, {
+    const res  = await fetch(`${import.meta.env.VITE_API_URL}/api/products/${id}`, {
       method: 'DELETE', headers
     })
     const data = await res.json()
