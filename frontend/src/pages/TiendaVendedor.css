@@ -1,0 +1,209 @@
+/* ===================================================
+   Tienda del Vendedor
+   =================================================== */
+
+.tv-page {
+  min-height: 100vh;
+  background: var(--bg);
+  font-family: var(--font);
+}
+
+/* ---- Navbar --------------------------------------- */
+.tv-nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+}
+.tv-nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  height: 58px; display: flex; align-items: center; gap: 1rem;
+}
+.tv-back {
+  display: flex; align-items: center; gap: 5px;
+  background: transparent; border: none;
+  font-size: var(--text-sm); color: var(--gray-500);
+  cursor: pointer; font-weight: 500; padding: 0;
+  transition: color var(--transition); flex-shrink: 0;
+}
+.tv-back:hover { color: var(--brand); }
+.tv-back:hover svg { transform: translateX(-2px); }
+.tv-back svg { transition: transform var(--transition); }
+
+.tv-nav-logo {
+  display: flex; align-items: center; gap: 8px;
+  font-size: var(--text-lg); font-weight: 800;
+  color: var(--gray-900); letter-spacing: -0.025em;
+}
+.tv-nav-logo-mark {
+  width: 30px; height: 30px;
+  background: var(--brand); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 0.9rem; font-weight: 900;
+}
+.tv-nav-right {
+  display: flex; align-items: center; gap: 10px; margin-left: auto;
+}
+.tv-user-chip {
+  display: flex; align-items: center; gap: 7px;
+  padding: 5px 12px; border-radius: var(--radius-pill);
+  background: var(--gray-100); border: 1px solid var(--border);
+  font-size: var(--text-sm); color: var(--gray-700); font-weight: 500;
+}
+.tv-user-avatar {
+  width: 24px; height: 24px; border-radius: 99px;
+  background: var(--brand-light); color: var(--brand-text);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700;
+}
+.tv-btn-logout {
+  display: flex; align-items: center;
+  padding: 7px 10px; background: transparent;
+  border: 1.5px solid var(--border); border-radius: var(--radius-pill);
+  color: var(--gray-500); cursor: pointer;
+  transition: all var(--transition);
+}
+.tv-btn-logout:hover { color: var(--error); border-color: #FECACA; background: var(--error-bg); }
+
+/* ---- Cuerpo --------------------------------------- */
+.tv-body {
+  max-width: 1200px; margin: 0 auto;
+  padding: 2rem 2rem 4rem;
+}
+
+/* ---- Perfil del vendedor -------------------------- */
+.tv-profile {
+  display: flex; align-items: center; gap: 24px;
+  padding: 2rem; margin-bottom: 2.5rem;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-xl); box-shadow: var(--shadow-sm);
+}
+
+.tv-profile-avatar {
+  width: 80px; height: 80px; flex-shrink: 0;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--brand) 0%, #818CF8 100%);
+  color: #fff; font-size: 1.75rem; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  letter-spacing: -0.02em;
+  box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+}
+
+.tv-profile-info { flex: 1; }
+.tv-profile-info h1 {
+  font-size: var(--text-2xl); font-weight: 800;
+  color: var(--gray-900); margin: 0 0 6px;
+  letter-spacing: -0.025em;
+}
+.tv-profile-sub {
+  display: flex; align-items: center; gap: 5px;
+  font-size: var(--text-sm); color: var(--gray-400);
+  margin-bottom: 16px;
+}
+
+.tv-profile-stats {
+  display: flex; align-items: center; gap: 16px;
+}
+.tv-stat { display: flex; flex-direction: column; gap: 1px; }
+.tv-stat-val {
+  font-size: var(--text-xl); font-weight: 900;
+  color: var(--gray-900); line-height: 1;
+}
+.tv-stat-lbl {
+  font-size: 11px; font-weight: 600;
+  color: var(--gray-400); text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.tv-stat-sep {
+  width: 1px; height: 32px;
+  background: var(--border);
+}
+
+/* ---- Encabezado de sección ------------------------ */
+.tv-section-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 1.25rem;
+}
+.tv-section-header h2 {
+  font-size: var(--text-xl); font-weight: 800;
+  color: var(--gray-900); letter-spacing: -0.02em;
+}
+.tv-badge {
+  background: var(--brand-light); color: var(--brand-text);
+  font-size: 11px; font-weight: 700; padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+
+/* ---- Grid ----------------------------------------- */
+.tv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.25rem;
+}
+
+/* ---- Skeleton ------------------------------------- */
+.tv-profile-skeleton {
+  display: flex; align-items: center; gap: 24px;
+  padding: 2rem; margin-bottom: 2.5rem;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+}
+.tv-sk-avatar { width: 80px; height: 80px; border-radius: var(--radius-xl); }
+.tv-sk-info { display: flex; flex-direction: column; gap: 10px; }
+.tv-sk-name { height: 28px; width: 180px; border-radius: var(--radius-md); }
+.tv-sk-sub  { height: 14px; width: 260px; border-radius: var(--radius-sm); }
+.tv-skeleton-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden;
+}
+.tv-skeleton-img { height: 200px; }
+.tv-skeleton-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.tv-skeleton-tag  { height: 12px; width: 60px; }
+.tv-skeleton-title { height: 16px; width: 85%; }
+.tv-skeleton-price { height: 20px; width: 50%; }
+
+/* ---- Estado vacío / error ------------------------- */
+.tv-empty, .tv-error {
+  text-align: center; padding: 4rem 2rem;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 0.75rem;
+}
+.tv-empty-icon, .tv-error-icon {
+  width: 80px; height: 80px;
+  background: var(--gray-100); border-radius: var(--radius-xl);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 0.25rem;
+}
+.tv-empty h3, .tv-error h3 {
+  font-size: var(--text-xl); font-weight: 700;
+  color: var(--gray-700); margin: 0;
+}
+.tv-empty p, .tv-error p {
+  font-size: var(--text-sm); color: var(--gray-400);
+  max-width: 300px; margin: 0;
+}
+.tv-error button {
+  margin-top: 0.75rem; padding: 10px 22px;
+  background: var(--brand); color: #fff; border: none;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm); font-weight: 600;
+  cursor: pointer; transition: all var(--transition);
+  display: flex; align-items: center; gap: 6px;
+}
+.tv-error button:hover { background: var(--brand-dark); }
+
+/* ---- Responsive ----------------------------------- */
+@media (max-width: 768px) {
+  .tv-nav { padding: 0 1rem; }
+  .tv-body { padding: 1.5rem 1rem 3rem; }
+  .tv-profile { padding: 1.25rem; gap: 16px; }
+  .tv-profile-avatar { width: 60px; height: 60px; font-size: 1.25rem; }
+  .tv-profile-info h1 { font-size: var(--text-xl); }
+  .tv-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0.75rem; }
+}
+@media (max-width: 480px) {
+  .tv-grid { grid-template-columns: 1fr 1fr; }
+  .tv-profile { flex-direction: column; align-items: flex-start; }
+}

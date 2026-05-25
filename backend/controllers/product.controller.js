@@ -3,9 +3,10 @@ const Product = require('../models/Product.model')
 // CAS003 — Publicar producto
 exports.crear = async (req, res) => {
   try {
-    const { titulo, descripcion, precio, categoria, imagen } = req.body
+    const { titulo, descripcion, precio, categoria, imagen, stock } = req.body
     const producto = await Product.create({
       titulo, descripcion, precio, categoria, imagen,
+      stock: stock ?? 0,
       vendedor: req.user.id
     })
     res.status(201).json({ mensaje: 'Producto publicado', producto })
@@ -30,12 +31,13 @@ exports.editar = async (req, res) => {
     const producto = await Product.findOne({ _id: req.params.id, vendedor: req.user.id })
     if (!producto) return res.status(404).json({ mensaje: 'Producto no encontrado' })
 
-    const { titulo, descripcion, precio, categoria, imagen } = req.body
+    const { titulo, descripcion, precio, categoria, imagen, stock } = req.body
     producto.titulo      = titulo      ?? producto.titulo
     producto.descripcion = descripcion ?? producto.descripcion
     producto.precio      = precio      ?? producto.precio
     producto.categoria   = categoria   ?? producto.categoria
     producto.imagen      = imagen      ?? producto.imagen
+    producto.stock       = stock       ?? producto.stock
 
     await producto.save()
     res.json({ mensaje: 'Producto actualizado', producto })

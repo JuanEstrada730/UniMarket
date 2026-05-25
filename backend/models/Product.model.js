@@ -7,7 +7,8 @@ const productSchema = new mongoose.Schema({
   categoria:   { type: String, required: true },
   imagen:      { type: String, default: '' }, // URL
   vendedor:    { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
-  estado:      { type: Boolean, default: true }
+  estado:      { type: Boolean, default: true },
+  stock:       { type: Number, default: 0, min: 0 }
 }, { timestamps: true })
 
 module.exports = mongoose.model('Product', productSchema)

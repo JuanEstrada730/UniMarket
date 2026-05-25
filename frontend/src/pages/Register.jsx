@@ -51,8 +51,11 @@ export default function Register() {
   return (
     <div className="auth-container">
       <div className="auth-card">
-        <h2>UniMarket</h2>
-        <p className="subtitle">Crea tu cuenta</p>
+        <div className="auth-logo">
+          <div className="auth-logo-mark">U</div>
+          <h1>UniMarket</h1>
+          <p>Crea tu cuenta gratis</p>
+        </div>
 
         {error && <div className="error-msg">{error}</div>}
         {success && <div className="success-msg">{success}</div>}

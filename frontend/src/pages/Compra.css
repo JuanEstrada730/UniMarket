@@ -1,0 +1,241 @@
+/* ===================================================
+   Flujo de compra — 3 pasos
+   =================================================== */
+
+.compra-page {
+  max-width: 620px; margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+  font-family: var(--font);
+  min-height: 100vh;
+}
+
+/* ---- Stepper -------------------------------------- */
+.compra-pasos {
+  display: flex; align-items: center; justify-content: center;
+  gap: 0; margin-bottom: 2rem;
+}
+
+.compra-paso {
+  display: flex; align-items: center; gap: 8px;
+  font-size: var(--text-sm); color: var(--gray-400); font-weight: 500;
+}
+.compra-paso:not(:last-child)::after {
+  content: '';
+  display: block; width: 40px; height: 2px;
+  background: var(--border); margin: 0 12px;
+  border-radius: 2px;
+}
+.compra-paso.done:not(:last-child)::after { background: var(--brand); }
+.compra-paso.activo { color: var(--gray-800); font-weight: 700; }
+.compra-paso.done { color: var(--success); }
+
+.compra-paso-num {
+  width: 28px; height: 28px; border-radius: 99px;
+  background: var(--gray-100); border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+  transition: all var(--transition);
+}
+.compra-paso.activo .compra-paso-num {
+  background: var(--brand); color: #fff; border-color: var(--brand);
+  box-shadow: 0 0 0 4px rgba(99,102,241,0.15);
+}
+.compra-paso.done .compra-paso-num {
+  background: var(--success); color: #fff; border-color: var(--success);
+}
+
+/* ---- Card principal ------------------------------- */
+.compra-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-xl); padding: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+.compra-card h2 {
+  font-size: var(--text-xl); font-weight: 800;
+  color: var(--gray-900); margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+/* ---- Items del resumen ---------------------------- */
+.compra-items { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.5rem; }
+
+.compra-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px; background: var(--gray-50);
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+}
+.compra-item-img {
+  width: 56px; height: 56px; border-radius: var(--radius-md);
+  background: var(--gray-200); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.compra-item-img img { width: 100%; height: 100%; object-fit: cover; }
+.compra-item-img svg { color: var(--gray-400); }
+
+.compra-item-info { flex: 1; }
+.compra-item-title { font-size: var(--text-sm); font-weight: 700; color: var(--gray-900); margin: 0 0 2px; }
+.compra-item-qty { font-size: var(--text-xs); color: var(--gray-400); margin: 0; }
+.compra-item-subtotal { font-size: var(--text-base); font-weight: 800; color: var(--gray-900); }
+
+/* Total */
+.compra-total {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-top: 1px solid var(--border); padding-top: 1rem; margin-bottom: 1.5rem;
+}
+.compra-total > span { font-size: var(--text-sm); color: var(--gray-500); font-weight: 500; }
+.compra-total-num {
+  font-size: var(--text-3xl); font-weight: 900;
+  color: var(--gray-900); letter-spacing: -0.03em;
+}
+
+/* Acciones */
+.compra-actions {
+  display: flex; gap: 10px; justify-content: flex-end; margin-top: 1.5rem;
+}
+.btn-primary {
+  background: var(--brand); color: #fff;
+  border: none; border-radius: var(--radius-md);
+  padding: 10px 22px; font-size: var(--text-sm); font-weight: 700;
+  cursor: pointer; transition: all var(--transition);
+  box-shadow: 0 1px 4px rgba(99,102,241,0.3);
+}
+.btn-primary:hover { background: var(--brand-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(99,102,241,0.35); }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.btn-outline {
+  background: transparent; border: 1.5px solid var(--border);
+  border-radius: var(--radius-md); padding: 10px 22px;
+  font-size: var(--text-sm); font-weight: 600; cursor: pointer;
+  color: var(--gray-600); transition: all var(--transition);
+}
+.btn-outline:hover { background: var(--gray-50); border-color: var(--gray-300); }
+
+/* ---- Tarjeta de crédito preview ------------------- */
+.compra-tarjeta-preview { margin-bottom: 1.75rem; }
+.tarjeta {
+  background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #A78BFA 100%);
+  border-radius: var(--radius-xl); padding: 1.5rem 1.75rem;
+  color: #fff; font-family: 'Courier New', monospace;
+  box-shadow: 0 8px 32px rgba(99,102,241,0.35);
+  position: relative; overflow: hidden;
+}
+.tarjeta::before {
+  content: '';
+  position: absolute; top: -30px; right: -30px;
+  width: 130px; height: 130px; background: rgba(255,255,255,0.07);
+  border-radius: 50%;
+}
+.tarjeta::after {
+  content: '';
+  position: absolute; bottom: -50px; left: 60px;
+  width: 120px; height: 120px; background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+}
+
+.tarjeta-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 1.5rem; position: relative; z-index: 1;
+}
+.tarjeta-banco { font-size: 14px; font-weight: 800; font-family: var(--font); letter-spacing: 0.02em; }
+.tarjeta-chip {
+  width: 32px; height: 24px; background: rgba(255,255,255,0.25);
+  border-radius: 4px; border: 1px solid rgba(255,255,255,0.2);
+}
+.tarjeta-numero {
+  font-size: 20px; letter-spacing: 4px;
+  margin: 0 0 1.5rem; position: relative; z-index: 1;
+}
+.tarjeta-footer {
+  display: flex; justify-content: space-between;
+  font-size: 12px; opacity: 0.88; position: relative; z-index: 1;
+}
+.tarjeta-footer-label { font-size: 9px; opacity: 0.7; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* ---- Formulario de pago --------------------------- */
+.pago-form { display: flex; flex-direction: column; gap: 14px; }
+.pago-field { display: flex; flex-direction: column; gap: 5px; }
+.pago-field label { font-size: var(--text-sm); font-weight: 600; color: var(--gray-600); }
+.pago-field input {
+  border: 1.5px solid var(--border); border-radius: var(--radius-md);
+  padding: 10px 12px; font-size: var(--text-base);
+  color: var(--gray-800); background: var(--gray-50);
+  font-family: var(--font); outline: none;
+  transition: all var(--transition);
+}
+.pago-field input:focus {
+  border-color: var(--brand); background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+}
+.pago-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pago-error { color: var(--error); font-size: var(--text-sm); margin: 0; }
+
+/* ---- Confirmación --------------------------------- */
+.compra-confirmado { text-align: center; }
+
+.compra-check-wrapper { margin: 0 auto 1.25rem; }
+.compra-check {
+  width: 72px; height: 72px;
+  background: linear-gradient(135deg, var(--success), #34D399);
+  border-radius: 99px; color: #fff; font-size: 30px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto;
+  box-shadow: 0 8px 24px rgba(16,185,129,0.35);
+  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes popIn {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.compra-confirmado h2 {
+  font-size: var(--text-2xl); font-weight: 900;
+  letter-spacing: -0.025em; margin-bottom: 0.4rem;
+}
+.compra-confirmado > p { color: var(--gray-500); margin-bottom: 1.5rem; font-size: var(--text-base); }
+
+/* Info de la orden */
+.orden-info {
+  background: var(--gray-50); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 1rem 1.25rem;
+  margin-bottom: 1rem; text-align: left;
+}
+.orden-section-label {
+  font-size: 11px; font-weight: 700; color: var(--gray-400);
+  text-transform: uppercase; letter-spacing: 0.07em;
+  margin-bottom: 10px;
+}
+.orden-row {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: var(--text-sm); padding: 7px 0;
+  border-bottom: 1px solid var(--border); color: var(--gray-500);
+}
+.orden-row:last-child { border: none; padding-bottom: 0; }
+.orden-val { font-weight: 700; color: var(--gray-800); }
+.orden-estado {
+  background: var(--success-bg); color: var(--success-text);
+  padding: 2px 10px; border-radius: var(--radius-pill);
+  font-size: var(--text-xs); font-weight: 700;
+}
+
+/* ---- Empty state ---------------------------------- */
+.compra-empty {
+  text-align: center; padding: 5rem 2rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+}
+.compra-empty p { color: var(--gray-400); font-size: var(--text-base); }
+
+/* ---- Responsive ----------------------------------- */
+@media (max-width: 480px) {
+  .compra-page { padding: 1.25rem 1rem 3rem; }
+  .compra-card { padding: 1.25rem; }
+  .compra-actions { flex-direction: column-reverse; }
+  .btn-primary, .btn-outline { width: 100%; justify-content: center; }
+  .pago-row { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .compra-pasos, .compra-actions { display: none; }
+  .compra-card { border: none; box-shadow: none; padding: 0; }
+  .compra-check { background: var(--success) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

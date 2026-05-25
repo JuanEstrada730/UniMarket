@@ -40,8 +40,11 @@ export default function Login() {
   return (
     <div className="auth-container">
       <div className="auth-card">
-        <h2>UniMarket</h2>
-        <p className="subtitle">Inicia sesión en tu cuenta</p>
+        <div className="auth-logo">
+          <div className="auth-logo-mark">U</div>
+          <h1>UniMarket</h1>
+          <p>El marketplace de tu universidad</p>
+        </div>
 
         {error && <div className="error-msg">{error}</div>}
 
